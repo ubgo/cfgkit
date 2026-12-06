@@ -356,25 +356,35 @@ func addrOf(v reflect.Value) any {
 // would print "1 problem(s)" above two lines — and a reader who trusts the
 // header, fixes the single problem it promised and redeploys gets a second
 // failed rollout. The header has to agree with the list beneath it.
+//
+// Every non-nil error is AT LEAST one problem. Unwrap() []error is not only
+// the shape of a join: error libraries implement it on every value of their
+// error type so errors.Is and errors.As can reach a cause, and return no
+// children when there is none. A Validate returning such an error, with no
+// cause, is one problem printed on one line; counting only its children would
+// print "0 problem(s)" above it.
 func countProblems(errs []error) int {
-	n := 0
-	var walk func(error)
-	walk = func(err error) {
+	var count func(error) int
+	count = func(err error) int {
 		if err == nil {
-			return
+			return 0
 		}
 		// errors.Join's own type exposes exactly this shape, and so does any
 		// caller that joins its own problems.
 		if joined, ok := err.(interface{ Unwrap() []error }); ok {
+			n := 0
 			for _, sub := range joined.Unwrap() {
-				walk(sub)
+				n += count(sub)
 			}
-			return
+			if n > 0 {
+				return n
+			}
 		}
-		n++
+		return 1
 	}
+	n := 0
 	for _, err := range errs {
-		walk(err)
+		n += count(err)
 	}
 	return n
 }

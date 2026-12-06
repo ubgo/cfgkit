@@ -100,3 +100,37 @@ func TestProblemCountIgnoresNilsInAJoinedError(t *testing.T) {
 		t.Errorf("the real problem was lost among the nils:\n%s", msg)
 	}
 }
+
+// onlyNilsJoiner is a joined error whose children are all nil. Its own text is
+// still printed, so it is still one problem.
+type onlyNilsJoiner struct{ msg string }
+
+func (n onlyNilsJoiner) Error() string   { return n.msg }
+func (n onlyNilsJoiner) Unwrap() []error { return []error{nil, nil} }
+
+// onlyNilsCfg fails validation with a joined error that has no real children.
+type onlyNilsCfg struct {
+	Level string `env:"LEVEL" default:"loud"`
+}
+
+func (c *onlyNilsCfg) Validate() error {
+	return onlyNilsJoiner{msg: "LEVEL: is " + c.Level + ", want one of [debug info]"}
+}
+
+// TestProblemCountCountsAJoinerWithOnlyNilChildren pins that skipping nil
+// children never takes the count below one for a non-nil error: the header
+// would otherwise read "0 problem(s)" above the error's own line.
+func TestProblemCountCountsAJoinerWithOnlyNilChildren(t *testing.T) {
+	_, _, err := cfgkit.Load[onlyNilsCfg]()
+	if err == nil {
+		t.Fatal("an invalid level loaded without error")
+	}
+
+	msg := err.Error()
+	if !strings.Contains(msg, "1 problem(s)") {
+		t.Errorf("a joined error with only nil children was not counted as one problem:\n%s", msg)
+	}
+	if !strings.Contains(msg, "LEVEL") {
+		t.Errorf("the problem is missing:\n%s", msg)
+	}
+}
