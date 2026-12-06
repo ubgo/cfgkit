@@ -4,6 +4,8 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"regexp"
+	"strconv"
 	"strings"
 	"testing"
 	"time"
@@ -291,6 +293,121 @@ func TestProblemCountMatchesTheProblemsListed(t *testing.T) {
 	for _, want := range []string{"PORT", "LEVEL"} {
 		if !strings.Contains(msg, want) {
 			t.Errorf("problem for %s missing:\n%s", want, msg)
+		}
+	}
+}
+
+// problemHeader is the header line Load puts above the problems it lists.
+var problemHeader = regexp.MustCompile(`^cfgkit: (\d+) problem\(s\):$`)
+
+// assertProblemCount checks the "N problem(s)" header says want, and that the
+// same number of problems is listed beneath it, one per line.
+func assertProblemCount(t *testing.T, err error, want int) {
+	t.Helper()
+	if err == nil {
+		t.Fatalf("loaded without error; want %d problem(s)", want)
+	}
+	lines := strings.Split(err.Error(), "\n")
+	m := problemHeader.FindStringSubmatch(lines[0])
+	if m == nil {
+		t.Fatalf("no problem header on the first line:\n%s", err)
+	}
+	if got, _ := strconv.Atoi(m[1]); got != want {
+		t.Errorf("header says %d problem(s), want %d:\n%s", got, want, err)
+	}
+	if listed := len(lines) - 1; listed != want {
+		t.Errorf("%d problem(s) listed under the header, want %d:\n%s", listed, want, err)
+	}
+}
+
+// codedError has the shape error libraries commonly give every value of their
+// error type: Unwrap() []error, so errors.Is and errors.As can reach a cause,
+// returning no children when there is no cause. It is still one problem.
+type codedError struct {
+	code  string
+	msg   string
+	cause error
+}
+
+func (e *codedError) Error() string {
+	if e.cause != nil {
+		return e.msg + ": " + e.cause.Error()
+	}
+	return e.msg
+}
+
+func (e *codedError) Unwrap() []error {
+	if e.cause == nil {
+		return nil
+	}
+	return []error{e.cause}
+}
+
+// plainValidator checks a closed set by hand, the way an application's own
+// Validate commonly does, and returns one plain error.
+type plainValidator struct {
+	LogLevel string `env:"LOG_LEVEL" default:"loud"`
+}
+
+func (c *plainValidator) Validate() error {
+	return errors.New(`config logLevel "` + c.LogLevel + `": want one of [debug info warn error]`)
+}
+
+// TestProblemCountCountsAPlainValidateError pins that a plain error returned
+// by Validate is one problem, not zero.
+func TestProblemCountCountsAPlainValidateError(t *testing.T) {
+	_, _, err := cfgkit.Load[plainValidator]()
+	assertProblemCount(t, err, 1)
+}
+
+// codedValidator returns a codedError with no cause from the same closed-set
+// check.
+type codedValidator struct {
+	LogLevel string `env:"LOG_LEVEL" default:"loud"`
+}
+
+func (c *codedValidator) Validate() error {
+	return &codedError{code: "config", msg: `config logLevel "` + c.LogLevel + `": want one of [debug info warn error]`}
+}
+
+// TestProblemCountCountsAnErrorWithNoChildren pins that an error whose
+// Unwrap() []error returns nothing is one problem.
+//
+// The count walked into every Unwrap() []error and counted only what it found
+// there, so such an error counted as zero and the message read
+// "cfgkit: 0 problem(s):" above the one problem it listed.
+func TestProblemCountCountsAnErrorWithNoChildren(t *testing.T) {
+	_, _, err := cfgkit.Load[codedValidator]()
+	assertProblemCount(t, err, 1)
+}
+
+// mixedValidator joins a plain error, a cfgkit rule error, a codedError with no
+// cause and a codedError wrapping a cause: four problems on four lines.
+type mixedValidator struct {
+	Port     int    `env:"PORT" default:"70000"`
+	LogLevel string `env:"LOG_LEVEL" default:"loud"`
+	Color    string `env:"COLOR" default:"purple"`
+	Region   string `env:"REGION" default:"mars"`
+}
+
+func (c *mixedValidator) Validate() error {
+	return errors.Join(
+		errors.New(`config logLevel "`+c.LogLevel+`": want one of [debug info warn error]`),
+		cfgkit.Range("PORT", c.Port, 1, 65535),
+		&codedError{code: "config", msg: `config color "` + c.Color + `": want one of [auto always never]`},
+		&codedError{code: "config", msg: "config region", cause: errors.New(`"` + c.Region + `" is not a known region`)},
+	)
+}
+
+// TestProblemCountCountsAJoinedMixOfPlainAndCfgkitErrors pins the count for a
+// Validate that joins errors of different kinds, and that the count matches the
+// lines listed.
+func TestProblemCountCountsAJoinedMixOfPlainAndCfgkitErrors(t *testing.T) {
+	_, _, err := cfgkit.Load[mixedValidator]()
+	assertProblemCount(t, err, 4)
+	for _, want := range []string{"logLevel", "PORT", "color", "region"} {
+		if err != nil && !strings.Contains(err.Error(), want) {
+			t.Errorf("problem for %s missing:\n%s", want, err)
 		}
 	}
 }

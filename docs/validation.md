@@ -336,6 +336,8 @@ func (a *App) Validate() error {
 
 **`Validate` runs even when binding failed.** Errors from every phase are collected, so you may see decode errors and validation errors together. Guard against zero values if a rule would panic on them.
 
+**The `N problem(s)` header counts the problems listed beneath it.** A joined error (`errors.Join`, or any error with `Unwrap() []error`) counts as its non-nil children, each on its own line; any other non-nil error counts as one. So a `Validate` may return a plain `error`, a cfgkit rule error, an error type from your own error package, or a join of all three, and the header agrees with the list. An error type whose `Unwrap() []error` returns no children (many error packages give every error that method so `errors.Is` can reach a cause) still counts as one problem; before v0.1.7 it counted as zero and the header read `cfgkit: 0 problem(s):` above it.
+
 **`Derive` errors are collected, not fatal-on-first.** A failing `Derive` does not stop later structs from deriving; all failures are reported together.
 
 **A rule helper needs the current mode passed in.** `RequiredIn` and `NotWeakSecret` take it as an argument rather than reading a global, because there is no global. Get it from the `Result`, or pass the mode your application already resolved.

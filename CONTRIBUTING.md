@@ -62,7 +62,7 @@ User-facing changes go under `[Unreleased]` in [CHANGELOG.md](CHANGELOG.md), fol
 
 ## Releasing
 
-Nothing is tagged yet. Everything below is the procedure for when it is, and the order matters.
+The order below matters. Each release moves its `[Unreleased]` entries in [CHANGELOG.md](CHANGELOG.md) under the new version.
 
 **The core is tagged first, and every contrib module then pins that tag.** A contrib module cannot depend on an unpublished core: Go resolves `github.com/ubgo/cfgkit` from the proxy, not from `go.work`, the moment anyone outside this repository runs `go get`. Until the core has a tag, contrib modules pin a **pseudo-version of a pushed commit** — never the bare `v0.0.0` placeholder, which resolves only inside the workspace and fails for everybody else with `unknown revision v0.0.0`.
 

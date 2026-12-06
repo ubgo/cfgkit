@@ -13,6 +13,24 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Fixed
 ### Security
 
+## [0.1.7] - 2026-12-06
+
+### Fixed
+
+- The `cfgkit: N problem(s):` header no longer reads `0 problem(s)` above a problem. An application's `Validate` that returned an error type with an `Unwrap() []error` method and no children (the shape many error packages give every error so `errors.Is` can reach a cause) was counted as zero problems. Every non-nil error now counts as at least one problem; a joined error still counts as its non-nil children, so the header always matches the problems listed beneath it.
+
+## [0.1.6] - 2026-11-25
+
+### Changed
+
+- `go.mod` retracts v0.1.4, which contained a generated file that should not have been published. No code change.
+
+## [0.1.5] - 2026-11-25
+
+### Changed
+
+- No library change. The repository checks commits and pushes for private names (`task names:check`, hooks in `.githooks`).
+
 ## [0.1.3] - 2026-11-13
 
 ### Changed
@@ -56,6 +74,10 @@ Release process:
   3. Tag the release (e.g. v1.2.0) and update the link refs at the bottom.
 -->
 
-[Unreleased]: https://github.com/ubgo/cfgkit/commits/main
+[Unreleased]: https://github.com/ubgo/cfgkit/compare/v0.1.7...main
+[0.1.7]: https://github.com/ubgo/cfgkit/releases/tag/v0.1.7
+[0.1.6]: https://github.com/ubgo/cfgkit/releases/tag/v0.1.6
+[0.1.5]: https://github.com/ubgo/cfgkit/releases/tag/v0.1.5
+[0.1.3]: https://github.com/ubgo/cfgkit/releases/tag/v0.1.3
 [0.1.2]: https://github.com/ubgo/cfgkit/releases/tag/v0.1.2
 [0.1.1]: https://github.com/ubgo/cfgkit/releases/tag/v0.1.1
