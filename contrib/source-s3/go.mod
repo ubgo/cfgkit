@@ -6,7 +6,7 @@ require (
 	github.com/aws/aws-sdk-go-v2 v1.46.0
 	github.com/aws/aws-sdk-go-v2/config v1.33.3
 	github.com/aws/aws-sdk-go-v2/service/s3 v1.111.0
-	github.com/ubgo/cfgkit v0.1.5
+	github.com/ubgo/cfgkit v0.1.8
 )
 
 require (
@@ -25,6 +25,6 @@ require (
 	github.com/aws/aws-sdk-go-v2/service/ssooidc v1.42.0 // indirect
 	github.com/aws/aws-sdk-go-v2/service/sts v1.49.0 // indirect
 	github.com/aws/smithy-go v1.28.1 // indirect
-	github.com/ubgo/textdata v0.1.4 // indirect
-	github.com/ubgo/textdata/dotenv v0.1.4 // indirect
+	github.com/ubgo/textdata v0.1.8 // indirect
+	github.com/ubgo/textdata/dotenv v0.1.14 // indirect
 )

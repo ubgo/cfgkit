@@ -5,7 +5,7 @@ go 1.26.4
 require (
 	github.com/nats-io/nats-server/v2 v2.12.3
 	github.com/nats-io/nats.go v1.53.1
-	github.com/ubgo/cfgkit v0.1.5
+	github.com/ubgo/cfgkit v0.1.8
 )
 
 require (
@@ -16,8 +16,8 @@ require (
 	github.com/nats-io/jwt/v2 v2.8.0 // indirect
 	github.com/nats-io/nkeys v0.4.15 // indirect
 	github.com/nats-io/nuid v1.0.1 // indirect
-	github.com/ubgo/textdata v0.1.4 // indirect
-	github.com/ubgo/textdata/dotenv v0.1.4 // indirect
+	github.com/ubgo/textdata v0.1.8 // indirect
+	github.com/ubgo/textdata/dotenv v0.1.14 // indirect
 	golang.org/x/crypto v0.49.0 // indirect
 	golang.org/x/sys v0.42.0 // indirect
 	golang.org/x/time v0.14.0 // indirect

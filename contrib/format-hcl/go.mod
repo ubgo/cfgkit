@@ -4,7 +4,7 @@ go 1.26.4
 
 require (
 	github.com/hashicorp/hcl/v2 v2.24.0
-	github.com/ubgo/cfgkit v0.1.5
+	github.com/ubgo/cfgkit v0.1.8
 )
 
 require (
@@ -12,8 +12,8 @@ require (
 	github.com/apparentlymart/go-textseg/v15 v15.0.0 // indirect
 	github.com/google/go-cmp v0.6.0 // indirect
 	github.com/mitchellh/go-wordwrap v1.0.1 // indirect
-	github.com/ubgo/textdata v0.1.4 // indirect
-	github.com/ubgo/textdata/dotenv v0.1.4 // indirect
+	github.com/ubgo/textdata v0.1.8 // indirect
+	github.com/ubgo/textdata/dotenv v0.1.14 // indirect
 	github.com/zclconf/go-cty v1.16.3 // indirect
 	golang.org/x/mod v0.17.0 // indirect
 	golang.org/x/sync v0.14.0 // indirect
