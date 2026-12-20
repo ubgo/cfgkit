@@ -20,25 +20,25 @@ require (
 	github.com/nats-io/nats.go v1.53.1
 	github.com/spf13/pflag v1.0.9
 	github.com/thunderbottom/kiln v1.0.3
-	github.com/ubgo/cfgkit v0.1.5
-	github.com/ubgo/cfgkit/contrib/flags-pflag v0.1.2
-	github.com/ubgo/cfgkit/contrib/format-hcl v0.1.2
-	github.com/ubgo/cfgkit/contrib/format-ini v0.1.2
-	github.com/ubgo/cfgkit/contrib/format-properties v0.1.2
-	github.com/ubgo/cfgkit/contrib/format-toml v0.1.2
-	github.com/ubgo/cfgkit/contrib/format-yaml v0.1.2
-	github.com/ubgo/cfgkit/contrib/source-appconfig v0.1.2
-	github.com/ubgo/cfgkit/contrib/source-azurekeyvault v0.1.2
-	github.com/ubgo/cfgkit/contrib/source-consul v0.1.2
-	github.com/ubgo/cfgkit/contrib/source-etcd v0.1.2
-	github.com/ubgo/cfgkit/contrib/source-gcpsecrets v0.1.2
-	github.com/ubgo/cfgkit/contrib/source-k8s v0.1.2
-	github.com/ubgo/cfgkit/contrib/source-kiln v0.1.2
-	github.com/ubgo/cfgkit/contrib/source-nats v0.1.2
-	github.com/ubgo/cfgkit/contrib/source-s3 v0.1.2
-	github.com/ubgo/cfgkit/contrib/source-secretsmanager v0.1.2
-	github.com/ubgo/cfgkit/contrib/source-ssm v0.1.2
-	github.com/ubgo/cfgkit/contrib/source-vault v0.1.2
+	github.com/ubgo/cfgkit v0.1.8
+	github.com/ubgo/cfgkit/contrib/flags-pflag v0.1.3
+	github.com/ubgo/cfgkit/contrib/format-hcl v0.1.3
+	github.com/ubgo/cfgkit/contrib/format-ini v0.1.3
+	github.com/ubgo/cfgkit/contrib/format-properties v0.1.3
+	github.com/ubgo/cfgkit/contrib/format-toml v0.1.3
+	github.com/ubgo/cfgkit/contrib/format-yaml v0.1.3
+	github.com/ubgo/cfgkit/contrib/source-appconfig v0.1.3
+	github.com/ubgo/cfgkit/contrib/source-azurekeyvault v0.1.3
+	github.com/ubgo/cfgkit/contrib/source-consul v0.1.3
+	github.com/ubgo/cfgkit/contrib/source-etcd v0.1.3
+	github.com/ubgo/cfgkit/contrib/source-gcpsecrets v0.1.3
+	github.com/ubgo/cfgkit/contrib/source-k8s v0.1.3
+	github.com/ubgo/cfgkit/contrib/source-kiln v0.1.3
+	github.com/ubgo/cfgkit/contrib/source-nats v0.1.3
+	github.com/ubgo/cfgkit/contrib/source-s3 v0.1.3
+	github.com/ubgo/cfgkit/contrib/source-secretsmanager v0.1.3
+	github.com/ubgo/cfgkit/contrib/source-ssm v0.1.3
+	github.com/ubgo/cfgkit/contrib/source-vault v0.1.3
 )
 
 require (
@@ -76,8 +76,8 @@ require (
 	github.com/nats-io/jwt/v2 v2.8.0 // indirect
 	github.com/nats-io/nkeys v0.4.15 // indirect
 	github.com/nats-io/nuid v1.0.1 // indirect
-	github.com/ubgo/textdata v0.1.4 // indirect
-	github.com/ubgo/textdata/dotenv v0.1.4 // indirect
+	github.com/ubgo/textdata v0.1.8 // indirect
+	github.com/ubgo/textdata/dotenv v0.1.14 // indirect
 	github.com/zclconf/go-cty v1.16.3 // indirect
 	golang.org/x/crypto v0.49.0 // indirect
 	golang.org/x/mod v0.33.0 // indirect
