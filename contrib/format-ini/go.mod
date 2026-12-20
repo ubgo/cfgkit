@@ -3,6 +3,11 @@ module github.com/ubgo/cfgkit/contrib/format-ini
 go 1.26.4
 
 require (
-	github.com/ubgo/cfgkit v0.1.0
+	github.com/ubgo/cfgkit v0.1.5
 	gopkg.in/ini.v1 v1.67.3
+)
+
+require (
+	github.com/ubgo/textdata v0.1.4 // indirect
+	github.com/ubgo/textdata/dotenv v0.1.4 // indirect
 )

@@ -1,0 +1,8 @@
+github.com/spf13/pflag v1.0.9 h1:9exaQaMOCwffKiiiYk6/BndUBv+iRViNW+4lEMi0PvY=
+github.com/spf13/pflag v1.0.9/go.mod h1:McXfInJRrz4CZXVZOBLb0bTZqETkiAhM9Iw0y3An2Bg=
+github.com/ubgo/cfgkit v0.1.5 h1:KGmDorGiEV1hcRqsnfIU7FQ851ipGhwWBdZ2eVEujZU=
+github.com/ubgo/cfgkit v0.1.5/go.mod h1:WOhVYHfV3+N6sMvU3y2my3UgsyYUe7wZPLFzYZVA9PU=
+github.com/ubgo/textdata v0.1.4 h1:tROyXJISBrNlSY60w9UNO3YF53agZUulQalviN/M8qM=
+github.com/ubgo/textdata v0.1.4/go.mod h1:vFmf4M3HCsUGsSOiunwuqes1T5tFj30aPbeaXg8dIAU=
+github.com/ubgo/textdata/dotenv v0.1.4 h1:uL0GO/YTA3HOGuH2XBuwWzFJ4Oh/jFS1ResxgfxNSho=
+github.com/ubgo/textdata/dotenv v0.1.4/go.mod h1:RZ4OfNGhW5CSWVGKtaC2ukhNoJQbiHxuBrpFQyGGJJE=

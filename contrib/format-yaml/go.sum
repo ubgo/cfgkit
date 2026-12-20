@@ -1,0 +1,10 @@
+github.com/ubgo/cfgkit v0.1.5 h1:KGmDorGiEV1hcRqsnfIU7FQ851ipGhwWBdZ2eVEujZU=
+github.com/ubgo/cfgkit v0.1.5/go.mod h1:WOhVYHfV3+N6sMvU3y2my3UgsyYUe7wZPLFzYZVA9PU=
+github.com/ubgo/textdata v0.1.4 h1:tROyXJISBrNlSY60w9UNO3YF53agZUulQalviN/M8qM=
+github.com/ubgo/textdata v0.1.4/go.mod h1:vFmf4M3HCsUGsSOiunwuqes1T5tFj30aPbeaXg8dIAU=
+github.com/ubgo/textdata/dotenv v0.1.4 h1:uL0GO/YTA3HOGuH2XBuwWzFJ4Oh/jFS1ResxgfxNSho=
+github.com/ubgo/textdata/dotenv v0.1.4/go.mod h1:RZ4OfNGhW5CSWVGKtaC2ukhNoJQbiHxuBrpFQyGGJJE=
+gopkg.in/check.v1 v0.0.0-20161208181325-20d25e280405 h1:yhCVgyC4o1eVCa2tZl7eS0r+SDo693bJlVdllGtEeKM=
+gopkg.in/check.v1 v0.0.0-20161208181325-20d25e280405/go.mod h1:Co6ibVJAznAaIkqp8huTwlJQCZ016jof/cbN4VW5Yz0=
+gopkg.in/yaml.v3 v3.0.1 h1:fxVm/GzAzEWqLHuvctI91KS9hhNmmWOoWu0XTYJS7CA=
+gopkg.in/yaml.v3 v3.0.1/go.mod h1:K4uyk7z7BCEPqu6E+C64Yfv1cQ7kz7rIZviUmN+EgEM=

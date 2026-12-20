@@ -1,8 +1,8 @@
-github.com/ubgo/cfgkit v0.1.3 h1:gyUAOydOZFxxnPj3M6c8y0T07bgKUL85ZRIVQCXmOus=
-github.com/ubgo/cfgkit v0.1.3/go.mod h1:WOhVYHfV3+N6sMvU3y2my3UgsyYUe7wZPLFzYZVA9PU=
-github.com/ubgo/textdata v0.1.4 h1:tROyXJISBrNlSY60w9UNO3YF53agZUulQalviN/M8qM=
-github.com/ubgo/textdata v0.1.4/go.mod h1:vFmf4M3HCsUGsSOiunwuqes1T5tFj30aPbeaXg8dIAU=
-github.com/ubgo/textdata/dotenv v0.1.4 h1:uL0GO/YTA3HOGuH2XBuwWzFJ4Oh/jFS1ResxgfxNSho=
-github.com/ubgo/textdata/dotenv v0.1.4/go.mod h1:RZ4OfNGhW5CSWVGKtaC2ukhNoJQbiHxuBrpFQyGGJJE=
-github.com/ubgo/textdata/jsonc v0.1.5 h1:mxdLnR9wIAk9iBq0v0VATpjhkoqTFqr5GG5QHba96f8=
-github.com/ubgo/textdata/jsonc v0.1.5/go.mod h1:zrXw5vtxCr9vJ9OCS9+oA5+mXkDvijglSI4BKZCGYDg=
+github.com/ubgo/cfgkit v0.1.5 h1:KGmDorGiEV1hcRqsnfIU7FQ851ipGhwWBdZ2eVEujZU=
+github.com/ubgo/cfgkit v0.1.5/go.mod h1:WOhVYHfV3+N6sMvU3y2my3UgsyYUe7wZPLFzYZVA9PU=
+github.com/ubgo/textdata v0.1.8 h1:I51VwFxWfE0BDyDbJ/Qdz/GRXVFf/4r/Ekyr/WA2e5s=
+github.com/ubgo/textdata v0.1.8/go.mod h1:vFmf4M3HCsUGsSOiunwuqes1T5tFj30aPbeaXg8dIAU=
+github.com/ubgo/textdata/dotenv v0.1.8 h1:Y+AbjoxUUGyLFJ2egp1KmWkOotDF0rKv1xTCb45/w2M=
+github.com/ubgo/textdata/dotenv v0.1.8/go.mod h1:9hrzXYidMPIGGBIV4dlC1Hl3yq/vCAhOXT5TqVnVz30=
+github.com/ubgo/textdata/jsonc v0.1.9 h1:Cb+mrW0mqhRNhUP7cZxsWd+Sl0JuDtkZbcVOSadYOr0=
+github.com/ubgo/textdata/jsonc v0.1.9/go.mod h1:wjZ+8t7BAV8ckfUGRT2hygWgws35mvPJE+7kH50GHII=
